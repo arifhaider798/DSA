@@ -1,0 +1,69 @@
+#include <iostream>
+#include <limits.h> // For INT_MIN and INT_MAX
+using namespace std;
+
+// Function to find and print the largest number in the array
+void maximumNumber(int arr[], int size)
+{
+    int max = INT_MIN; // Initialize max to the smallest possible integer
+
+    // Loop through the array to find the maximum value
+    for(int i = 0; i < size; i++)
+    {
+        if(arr[i] > max) // If current element is greater than max
+        {
+            max = arr[i]; // Update max
+        }
+    }
+
+    cout << "LargestNumber: " << max; // Print the largest number
+}
+
+// Function to find and print the smallest number in the array
+void minimumNumber(int arr[], int size)
+{
+    int min = INT_MAX; // Initialize min to the largest possible integer
+
+    // Loop through the array to find the minimum value
+    for(int i = 0; i < size; i++)
+    {
+        if(arr[i] < min) // If current element is smaller than min
+        {
+            min = arr[i]; // Update min
+        }
+    }
+
+    cout << "SmallestNumber: " << min; // Print the smallest number
+}
+
+int main()
+{
+    int arr[1000]; // Declare array of size 1000 (maximum size)
+    int size; // Variable to store the actual size of the array
+
+    // Take input for array size
+    cin >> size;
+
+    // Take input for array elements
+    for(int i = 0; i < size; i++)
+    {
+        cin >> arr[i];
+    }
+
+    // Print the array elements
+    cout << "Array elements: ";
+    for(int i = 0; i < size; i++)
+    {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+
+    // Call function to find and print the largest number
+    maximumNumber(arr, size);
+    cout << endl;
+
+    // Call function to find and print the smallest number
+    minimumNumber(arr, size);
+
+    return 0; // End of program
+}
